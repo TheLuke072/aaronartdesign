@@ -364,8 +364,8 @@ var SHAPES={
   breed:{cat:'schaal',label:'Brede rand',defCurve:50,pre:[300,65,100],inset:1,ctrl:function(R,H,c,f){return [[R*(0.72-0.16*c),H*0.10],[R*(0.66+0.30*c),H]];}},
   voet:{cat:'schaal',label:'Op voet',defCurve:50,pre:[220,105,100],nolid:1,cup:0.50,ctrl:function(R,H,c,f){return [[R*(0.62+0.36*c),H*0.62],[f*(0.30-0.30*c),H*0.42]];}},
   cilinder:{cat:'pot',label:'Cilinder',defCurve:50,pre:[100,115,84],fmax:0.94,ctrl:function(R,H,c,f){return [[R*(0.92+0.16*c),H*0.80],[f+(R-f)*(0.70+0.60*c),H]];}},
-  bolpot:{cat:'pot',label:'Bolpot',defCurve:45,pre:[130,95,52],ctrl:function(R,H,c,f){return [[R*(1.45+0.95*c),H*0.12],[f+(R-f)*(1.00+0.60*c),H]];}},
-  kelk:{cat:'pot',label:'Kelk',defCurve:50,pre:[130,105,72],fmax:0.9,cup:0.66,ctrl:function(R,H,c,f){return [[R*(0.55+0.60*c),H*0.68],[f*(0.75-0.60*c),H*0.50]];}},
+  bolpot:{cat:'pot',label:'Bolpot',defCurve:45,pre:[100,75,40],ctrl:function(R,H,c,f){return [[R*(1.45+0.95*c),H*0.12],[f+(R-f)*(1.00+0.60*c),H]];}},
+  kelk:{cat:'pot',label:'Kelk',defCurve:50,pre:[100,85,56],fmax:0.9,cup:0.66,ctrl:function(R,H,c,f){return [[R*(0.55+0.60*c),H*0.68],[f*(0.75-0.60*c),H*0.50]];}},
   taille:{cat:'pot',label:'Vaas',defCurve:40,pre:[95,165,84],fmax:0.96,cup:0.90,nolid:1,ctrl:function(R,H,c,f){return [[R*(0.75-0.62*c),H*0.40],[f*(0.75-0.62*c),H*0.64]];}}
 };
 
@@ -739,7 +739,7 @@ function refresh(){
   document.querySelectorAll('#sg .sb').forEach(function(x){x.classList.toggle('active',x.dataset.shape===S.shape);x.hidden=SHAPES[x.dataset.shape].cat!==S.cat;});
   document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',String(S[x.dataset.k])===x.dataset.v);});
   document.getElementById('grp-lid').hidden=!!SHAPES[S.shape].nolid;
-  document.getElementById('s-diam').max=S.cat==='pot'?200:400;
+  var sd=document.getElementById('s-diam');sd.min=S.cat==='pot'?40:80;sd.max=S.cat==='pot'?100:400;
   syncSliders();draw();calcP();
 }
 document.querySelectorAll('.seg button').forEach(function(x){
@@ -773,9 +773,9 @@ function showView(v){
 }
 
 function calcP(){
-  // richtprijs: schaal € 2 per cm diameter, potje vaste prijs (maat maakt weinig uit), deksel vaste toeslag
-  var PRIJS={perCm:2,potje:30,deksel:15};
-  var p=(S.cat==='pot'?PRIJS.potje:S.diam/10*PRIJS.perCm)+(lidOn()?PRIJS.deksel:0),en=window._lang==='en';
+  // richtprijs per cm diameter, deksel vaste toeslag
+  var PRIJS={schaal:2,pot:3,deksel:15};
+  var p=S.diam/10*PRIJS[S.cat]+(lidOn()?PRIJS.deksel:0),en=window._lang==='en';
   document.getElementById('price').textContent='€ '+Math.round(p);
   document.getElementById('price-note').textContent=lidOn()?(en?'Incl. lid, final after consultation':'Incl. deksel, na overleg definitief'):(en?'Final price after consultation':'Na overleg definitief');
 }
