@@ -209,6 +209,7 @@ footer ul{list-style:none;display:flex;gap:24px;letter-spacing:.16em;text-transf
   "description": "Unieke handgedraaide houten schalen en kunstobjecten van lokaal Nederlands hout, gemaakt door Lucas Aäron Oomen in Heiloo.",
   "url": "https://www.aaronartdesign.nl",
   "email": "aaronartdesigns@gmail.com",
+  "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": "42116903"},
   "founder": {
     "@type": "Person",
     "name": "Lucas Aäron Oomen",
@@ -246,9 +247,6 @@ footer ul{list-style:none;display:flex;gap:24px;letter-spacing:.16em;text-transf
     <li><a href="contact.html" id="footer-contact-lnk">Contact</a></li>
     <li><a href="configurator.html" style="display:flex;align-items:center;gap:6px">Configurator <span style="font-size:.58rem;letter-spacing:.14em;border:1px solid var(--amber);color:var(--amber);padding:2px 5px;line-height:1">BETA</span></a></li>
   </ul>
-  <div class="nav-right">
-    <a class="basket" href="https://fyqjyy-tc.myshopify.com/cart" target="_blank" rel="noopener" id="nav-basket">Mandje</a>
-  </div>
   <button class="menu-btn" onclick="document.querySelector('nav ul').classList.toggle('open')">☰</button>
 </nav>
 <section style="display:grid;grid-template-columns:1.05fr .95fr;min-height:74vh;border-bottom:1px solid var(--rule)">
@@ -270,6 +268,17 @@ footer ul{list-style:none;display:flex;gap:24px;letter-spacing:.16em;text-transf
   <path d="M0 23 C 150 8, 300 38, 450 23 S 750 8, 900 23 S 1100 38, 1200 23" fill="none" stroke="currentColor" stroke-width="1"/>
   <path d="M0 30 C 180 16, 340 44, 520 30 S 820 14, 1000 30 S 1140 40, 1200 30" fill="none" stroke="currentColor" stroke-width=".6" opacity=".6"/>
 </svg>
+<!-- CONFIGURATOR -->
+<section style="padding:9vh 6vw;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center">
+  <a href="configurator.html" aria-label="Open de configurator" style="display:block;border:1px solid var(--line)">
+    <img src="images/configurator-voorbeeld.jpg" width="1200" height="630" loading="lazy" alt="Houten schaal en potje met deksel, ontworpen in de 3D-configurator" style="width:100%;height:auto">
+  </a>
+  <div>
+    <h2 style="margin-bottom:14px">Ontwerp je eigen schaal of potje</h2>
+    <p style="opacity:.82;max-width:48ch;margin-bottom:26px">Kies een vorm, stel de maten in en draai je ontwerp rond in 3D. Je ziet direct een richtprijs en kunt met één klik een offerte aanvragen.</p>
+    <a class="btn btn-solid" href="configurator.html">Start met ontwerpen</a>
+  </div>
+</section>
 <section style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:9vh 6vw;border-bottom:1px solid var(--rule)">
   <a href="shop.html" style="border:1px solid var(--line);padding:36px 28px;display:flex;flex-direction:column;gap:12px;transition:.2s" onmouseover="this.style.borderColor='var(--rule)'" onmouseout="this.style.borderColor='var(--line)'">
     <span class="eyebrow"><span data-nl>Collectie</span><span data-en>Collection</span></span>
@@ -309,6 +318,7 @@ footer ul{list-style:none;display:flex;gap:24px;letter-spacing:.16em;text-transf
       </div>
       <button type="submit" class="btn btn-solid" style="align-self:flex-start;cursor:pointer" id="interest-btn"><span data-nl>Houd mij op de hoogte</span><span data-en>Keep me updated</span></button>
       <p id="interest-msg" style="font-size:.85rem;opacity:.75;display:none"></p>
+      <p style="font-size:.8rem;opacity:.7">Afmelden kan altijd. Lees hoe ik met je gegevens omga in de <a href="privacy.html" style="text-decoration:underline">privacyverklaring</a>.</p>
     </form>
   </div>
 </section>
@@ -370,12 +380,14 @@ async function submitInterest(e){
     <div class="wordmark">AÄRON ART &amp; DESIGN</div>
     <p style="margin-top:8px;font-size:.82rem;opacity:.7" id="footer-line">Handgedraaid in Nederland · aaronartdesigns@gmail.com</p>
   </div>
-  <ul>
+  <ul style="flex-wrap:wrap">
     <li><a href="https://www.instagram.com/aaronartanddesign/" target="_blank" rel="noopener">Instagram</a></li>
-    <li><a href="shop.html" id="footer-shop-lnk">Winkel</a></li>
-    <li><a href="contact.html" id="footer-contact-lnk">Contact</a></li>
+    <li><a href="shop.html">Winkel</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="onderhoud.html">Onderhoud</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
   </ul>
-  <p style="font-size:.78rem;opacity:.55">© 2026 Aäron Art &amp; Design</p>
+  <p style="font-size:.78rem;opacity:.7">© 2026 Aäron Art &amp; Design · KvK 42116903</p>
 </footer>
 
 <script>

@@ -5,7 +5,21 @@
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Contact — Aäron Art &amp; Design</title>
+<title>Contact en opdrachten — Houtdraaier in Heiloo | Aäron Art &amp; Design</title>
+<meta name="description" content="Een houten schaal of potje laten maken, ook van je eigen boom? Stuur je aanvraag naar houtdraaier Lucas Aäron Oomen in Heiloo. Reactie binnen twee dagen.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.aaronartdesign.nl/contact.html">
+<meta property="og:title" content="Contact en opdrachten — Houtdraaier in Heiloo | Aäron Art &amp; Design">
+<meta property="og:description" content="Een houten schaal of potje laten maken, ook van je eigen boom? Stuur je aanvraag naar houtdraaier Lucas Aäron Oomen in Heiloo. Reactie binnen twee dagen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.aaronartdesign.nl/contact.html">
+<meta property="og:image" content="https://www.aaronartdesign.nl/images/hero-bowls.jpg">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Aäron Art &amp; Design">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact en opdrachten — Houtdraaier in Heiloo | Aäron Art &amp; Design">
+<meta name="twitter:description" content="Een houten schaal of potje laten maken, ook van je eigen boom? Stuur je aanvraag naar houtdraaier Lucas Aäron Oomen in Heiloo. Reactie binnen twee dagen.">
+<meta name="twitter:image" content="https://www.aaronartdesign.nl/images/hero-bowls.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -206,10 +220,6 @@ footer ul{list-style:none;display:flex;gap:24px;letter-spacing:.16em;text-transf
     <li><a href="contact.html" class='active' id="nav-contact">Contact</a></li>
     <li><a href="configurator.html" style="display:flex;align-items:center;gap:6px">Configurator <span style="font-size:.58rem;letter-spacing:.14em;border:1px solid var(--amber);color:var(--amber);padding:2px 5px;line-height:1">BETA</span></a></li>
   </ul>
-  <div class="nav-right">
-
-    <a class="basket" href="https://fyqjyy-tc.myshopify.com/cart" target="_blank" rel="noopener" id="nav-basket">Mandje</a>
-  </div>
   <button class="menu-btn" onclick="document.querySelector('nav ul').classList.toggle('open')">☰</button>
 </nav>
 
@@ -252,6 +262,7 @@ footer ul{list-style:none;display:flex;gap:24px;letter-spacing:.16em;text-transf
       <button type="submit" class="btn btn-solid" style="cursor:pointer" id="cf-submit">Verstuur opdracht</button>
       <p id="cf-status" style="font-size:.85rem;opacity:.75;display:none"></p>
     </div>
+    <p style="font-size:.8rem;opacity:.7">Ik gebruik je gegevens alleen om je aanvraag te beantwoorden. Zie de <a href="privacy.html" style="text-decoration:underline">privacyverklaring</a>.</p>
   </form>
 </section>
 
@@ -275,12 +286,14 @@ footer ul{list-style:none;display:flex;gap:24px;letter-spacing:.16em;text-transf
     <div class="wordmark">AÄRON ART &amp; DESIGN</div>
     <p style="margin-top:8px;font-size:.82rem;opacity:.7" id="footer-line">Handgedraaid in Nederland · aaronartdesigns@gmail.com</p>
   </div>
-  <ul>
+  <ul style="flex-wrap:wrap">
     <li><a href="https://www.instagram.com/aaronartanddesign/" target="_blank" rel="noopener">Instagram</a></li>
-    <li><a href="shop.html" id="footer-shop-lnk">Winkel</a></li>
-    <li><a href="contact.html" id="footer-contact-lnk">Contact</a></li>
+    <li><a href="shop.html">Winkel</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="onderhoud.html">Onderhoud</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
   </ul>
-  <p style="font-size:.78rem;opacity:.55">© 2026 Aäron Art &amp; Design</p>
+  <p style="font-size:.78rem;opacity:.7">© 2026 Aäron Art &amp; Design · KvK 42116903</p>
 </footer>
 
 <script>
@@ -385,7 +398,7 @@ document.addEventListener('DOMContentLoaded', function(){ setLang(lang); });
 // Aanvraag uit de configurator alvast invullen
 (function(){
   var m=new URLSearchParams(location.search).get('msg'),el=document.getElementById('cf-message');
-  if(m&&el)el.value=m.slice(0,2000);
+  if(m&&el){el.value=m.slice(0,2000);var o=document.getElementById('cf-subject');if(o)o.selectedIndex=2;}
 })();
 </script>
 </body>
