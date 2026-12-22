@@ -205,6 +205,7 @@ footer ul{list-style:none;display:flex;gap:24px;letter-spacing:.16em;text-transf
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--bone)}
 .field select{appearance:none;-webkit-appearance:none;cursor:pointer}
 .field textarea{resize:vertical;line-height:1.6}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -272,6 +273,15 @@ footer ul{list-style:none;display:flex;gap:24px;letter-spacing:.16em;text-transf
     <h2 style="font-size:1.6rem;margin:12px 0" id="cb1-title">Stuur een bericht</h2>
     <p id="cb1-desc">Voor vragen over bestaande stukken, opdrachten, of gewoon om te vertellen over het hout dat je hebt liggen.</p>
     <a href="mailto:aaronartdesigns@gmail.com" class="mail">aaronartdesigns@gmail.com</a>
+    <div id="tel" style="margin-top:22px">
+      <button type="button" class="btn btn-ghost" id="tel-toon">Toon telefoonnummer</button>
+      <form id="tel-form" hidden style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <label for="tel-antw" id="tel-vraag" style="flex-basis:100%"></label>
+        <input id="tel-antw" type="text" inputmode="numeric" autocomplete="off" required style="width:90px;background:var(--walnut-soft);border:1px solid var(--rule);color:var(--bone);padding:12px 14px;font:inherit">
+        <button type="submit" class="btn btn-solid" style="padding:12px 22px">Controleer</button>
+        <span id="tel-fout" role="alert" style="flex-basis:100%;font-size:.88rem"></span>
+      </form>
+    </div>
   </div>
   <div class="contact-block">
     <span class="eyebrow">Instagram</span>
@@ -293,7 +303,7 @@ footer ul{list-style:none;display:flex;gap:24px;letter-spacing:.16em;text-transf
     <li><a href="onderhoud.html">Onderhoud</a></li>
     <li><a href="privacy.html">Privacy</a></li>
   </ul>
-  <p style="font-size:.78rem;opacity:.7">© 2026 Aäron Art &amp; Design · KvK 42116903</p>
+  <p style="font-size:.78rem;opacity:.7">© 2026 Aäron Art &amp; Design · KvK 42116903 · btw-id NL005507324B90</p>
 </footer>
 
 <script>
@@ -399,6 +409,23 @@ document.addEventListener('DOMContentLoaded', function(){ setLang(lang); });
 (function(){
   var m=new URLSearchParams(location.search).get('msg'),el=document.getElementById('cf-message');
   if(m&&el){el.value=m.slice(0,2000);var o=document.getElementById('cf-subject');if(o)o.selectedIndex=2;}
+})();
+
+// Telefoonnummer pas tonen na een korte controlevraag (tegen spamrobots)
+(function(){
+  var c=[7,6,4,4,6,2,5,3,0,2],som=0,g=function(i){return document.getElementById(i);};
+  function vraag(){
+    var a=2+Math.floor(Math.random()*8),b=2+Math.floor(Math.random()*8);som=a+b;
+    g('tel-vraag').textContent='Even controleren dat je geen robot bent: hoeveel is '+a+' + '+b+'?';g('tel-antw').value='';
+  }
+  g('tel-toon').addEventListener('click',function(){this.hidden=true;vraag();g('tel-form').hidden=false;g('tel-antw').focus();});
+  g('tel-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(parseInt(g('tel-antw').value,10)!==som){vraag();g('tel-fout').textContent='Dat klopt niet, probeer het nog eens.';g('tel-antw').focus();return;}
+    var n=c.map(function(x,k){return ((x-3*k-7)%10+10)%10;}).join(''),l=document.createElement('a');
+    l.className='mail';l.href='tel:+31'+n.slice(1);l.textContent=n.slice(0,2)+'-'+n.slice(2);
+    g('tel').replaceChildren(l);l.focus();
+  });
 })();
 </script>
 </body>
