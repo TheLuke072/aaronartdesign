@@ -248,7 +248,10 @@ footer ul{list-style:none;display:flex;gap:24px;letter-spacing:.16em;text-transf
     <li><a href="configurator.html" class="active" style="display:flex;align-items:center;gap:6px">Configurator <span style="font-size:.58rem;letter-spacing:.14em;border:1px solid var(--amber);color:var(--amber);padding:2px 5px;line-height:1">BETA</span></a></li>
   </ul>
   <div class="nav-right">
-
+    <div class="lang-toggle">
+      <button id="btn-nl" class="active" onclick="setLang('nl')">NL</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
     <a class="basket" href="https://fyqjyy-tc.myshopify.com/cart" target="_blank" rel="noopener" id="nav-basket">Mandje</a>
   </div>
   <button class="menu-btn" onclick="document.querySelector('nav ul').classList.toggle('open')">☰</button>
@@ -380,7 +383,7 @@ Object.keys(SHAPES).forEach(function(key,idx){
     document.getElementById('s-curve').value=S.curve;
     document.getElementById('o-curve').textContent=S.curve+'%';
     draw();calcP();
-setLang('nl');
+setLang(localStorage.getItem('lang')||'nl');
   });
   setTimeout((function(k,c){return function(){
     var ctx=c.getContext('2d'),W=c.width,H=c.height,pad=4;
@@ -406,7 +409,7 @@ function sl(id,key,suf){
     S[key]=parseFloat(this.value);
     document.getElementById(id.replace('s-','o-')).textContent=this.value+(suf||'');
     draw();calcP();
-setLang('nl');
+setLang(localStorage.getItem('lang')||'nl');
     document.getElementById('dd').textContent=S.diam;
     document.getElementById('dh').textContent=S.h;
     document.getElementById('dw').textContent=S.wall;
@@ -756,8 +759,8 @@ function draw3D(ctx, originX, originY, bowlW, bowlH){
 
 
 function setLang(l){
-  l = 'nl';
-  document.documentElement.lang = 'nl';
+  localStorage.setItem('lang', l);
+  document.documentElement.lang = l;
   var btnNL=document.getElementById('btn-nl');
   var btnEN=document.getElementById('btn-en');
   if(btnNL) btnNL.classList.toggle('active', l==='nl');
@@ -819,7 +822,7 @@ function doSend(){
 }
 
 draw();calcP();
-setLang('nl');
+setLang(localStorage.getItem('lang')||'nl');
 </script>
 </body>
 </html>

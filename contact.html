@@ -207,7 +207,10 @@ footer ul{list-style:none;display:flex;gap:24px;letter-spacing:.16em;text-transf
     <li><a href="configurator.html" style="display:flex;align-items:center;gap:6px">Configurator <span style="font-size:.58rem;letter-spacing:.14em;border:1px solid var(--amber);color:var(--amber);padding:2px 5px;line-height:1">BETA</span></a></li>
   </ul>
   <div class="nav-right">
-
+    <div class="lang-toggle">
+      <button id="btn-nl" class="active" onclick="setLang('nl')">NL</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
     <a class="basket" href="https://fyqjyy-tc.myshopify.com/cart" target="_blank" rel="noopener" id="nav-basket">Mandje</a>
   </div>
   <button class="menu-btn" onclick="document.querySelector('nav ul').classList.toggle('open')">☰</button>
@@ -284,7 +287,7 @@ footer ul{list-style:none;display:flex;gap:24px;letter-spacing:.16em;text-transf
 </footer>
 
 <script>
-var lang = 'nl';
+var lang = localStorage.getItem('lang') || 'nl';
 
 var TX = {
   nl: {
@@ -326,10 +329,12 @@ var TX = {
 };
 
 function setLang(l) {
-  lang = 'nl';
-  l = 'nl';
-  document.documentElement.lang = 'nl';
+  lang = l;
+  localStorage.setItem('lang', l);
+  document.documentElement.lang = l;
   var t = TX[l];
+  document.getElementById('btn-nl').classList.toggle('active', l==='nl');
+  document.getElementById('btn-en').classList.toggle('active', l==='en');
   // Nav
   ['home','shop','about','contact'].forEach(function(k){
     var el=document.getElementById('nav-'+k); if(el)el.textContent=t.nav[k];
