@@ -361,7 +361,7 @@ var SHAPES={
   diep:{cat:'schaal',label:'Diep',defCurve:60,pre:[220,120,70],ctrl:function(R,H,c,f){return [[R*(0.98+0.06*c),H*(0.45+0.35*c)],[f+(R-f)*(0.50+0.42*c),H]];}},
   recht:{cat:'schaal',label:'Recht',defCurve:50,pre:[220,80,100],ctrl:function(R,H,c,f){return [[R*(0.84+0.14*c),H*(0.72+0.22*c)],[f+(R*(0.74+0.24*c)-f)*0.95,H]];}},
   bol:{cat:'schaal',label:'Bol',defCurve:55,pre:[200,110,60],ctrl:function(R,H,c,f){return [[R*(1.18+0.42*c),H*(0.22+0.10*c)],[f+(R-f)*(0.75+0.55*c),H]];}},
-  breed:{cat:'schaal',label:'Brede rand',defCurve:50,pre:[300,65,100],nolid:1,ctrl:function(R,H,c,f){return [[R*(0.72-0.16*c),H*0.10],[R*(0.66+0.30*c),H]];}},
+  breed:{cat:'schaal',label:'Brede rand',defCurve:50,pre:[300,65,100],inset:1,ctrl:function(R,H,c,f){return [[R*(0.72-0.16*c),H*0.10],[R*(0.66+0.30*c),H]];}},
   voet:{cat:'schaal',label:'Op voet',defCurve:50,pre:[220,105,100],nolid:1,cup:0.50,ctrl:function(R,H,c,f){return [[R*(0.62+0.36*c),H*0.62],[f*(0.30-0.30*c),H*0.42]];}},
   cilinder:{cat:'pot',label:'Cilinder',defCurve:50,pre:[100,115,84],fmax:0.94,ctrl:function(R,H,c,f){return [[R*(0.92+0.16*c),H*0.80],[f+(R-f)*(0.70+0.60*c),H]];}},
   bolpot:{cat:'pot',label:'Bolpot',defCurve:45,pre:[130,95,52],ctrl:function(R,H,c,f){return [[R*(1.45+0.95*c),H*0.12],[f+(R-f)*(1.00+0.60*c),H]];}},
@@ -421,9 +421,9 @@ function profile(s,N){
   var ks=(H-e.bot)/(tp-e.bot);
   o.concat(rim,inn).forEach(function(v){if(v[1]>e.bot)v[1]=e.bot+(v[1]-e.bot)*ks;});
   floorY=inn[inn.length-1][1];
-  var lid=!SH.nolid&&s.lid&&s.lid!=='geen'?makeLid(rim,inn,H):null;
+  var lid=!SH.nolid&&s.lid&&s.lid!=='geen'?makeLid(rim,inn,H,SH.inset):null;
   var ring=Math.max(3,Math.min(f*0.22,9)),fo=f*0.985;
-  return {outer:o,inner:inn,rim:rim,f:f,fo:fo,fi:Math.max(0,fo-ring),fh:fh,floorY:floorY,R:R,H:H,Ht:lid?lid.top:H,lid:lid,wall:w,bot:e.bot};
+  return {outer:o,inner:inn,rim:rim,f:f,fo:fo,fi:Math.max(0,fo-ring),fh:fh,floorY:floorY,R:R,H:H,Ht:lid?Math.max(H,lid.top):H,lid:lid,wall:w,bot:e.bot};
 }
 
 // holte voor vormen met een steel of taille: loopt niet mee naar beneden de voet in
@@ -439,14 +439,18 @@ function cupInner(o,yTop,fl,w){
   return out;
 }
 // gebold deksel met klein uitlopend knopje, valt net binnen de rand
-function makeLid(rim,inn,H){
-  var ro=rim[0][0],ri=inn[0][0],R=ri+(ro-ri)*0.35,b=H-1.2,ed=Math.min(4,2+R*0.03),dome=R*0.24+1.5,k=Math.max(4.5,Math.min(11,R*0.12)),i,t,m;
+function makeLid(rim,inn,H,inset){
+  var ro=rim[0][0],ri=inn[0][0],R=ri+(ro-ri)*0.35,b=H-1.2;
+  if(inset)for(var q=1;q<inn.length;q++){ // brede rand: deksel ligt in de kom, waar de rand naar beneden buigt
+    if(inn[q-1][1]-inn[q][1]>0.55*(inn[q-1][0]-inn[q][0])&&inn[q][0]<ri*0.94||inn[q][0]<ri*0.6){R=ri=inn[q][0]-0.8;b=inn[q][1]+0.4;break;}
+  }
+  var ed=Math.min(4,2+R*0.03),dome=R*0.24+1.5,k=Math.max(4.5,Math.min(11,R*0.12)),i,t,m;
   var body=[[R,b],[R,b+ed*0.55]],knob=[],P=[[R,b+ed*0.55],[R*0.97,b+ed+dome*0.55],[R*0.60,b+ed+dome],[k*0.72,b+ed+dome]];
   for(i=1;i<=30;i++){t=i/30;m=1-t;body.push([0,1].map(function(a){return m*m*m*P[0][a]+3*m*m*t*P[1][a]+3*m*t*t*P[2][a]+t*t*t*P[3][a];}));}
   var y=b+ed+dome;
   for(i=0;i<=14;i++){t=i/14;knob.push([k*(0.72-0.16*Math.sin(Math.PI*Math.min(1,t*1.5))+0.56*Math.pow(t,1.8)),y+t*k*1.45]);}
   var e=knob[14],cap=[e.slice(),[e[0]*0.985,e[1]+0.8],[e[0]*0.92,e[1]+1.3],[e[0]*0.5,e[1]+1.7],[0.01,e[1]+1.8]];
-  return {R:R,b:b,body:body,knob:knob,cap:cap,spig:Math.max(2,ri-1),top:e[1]+1.8};
+  return {R:R,b:b,body:body,knob:knob,cap:cap,inset:!!inset,spig:Math.max(2,inset?ri-4:ri-1),top:e[1]+1.8};
 }
 
 function radiusAt(line,y){ // straal op hoogte y
@@ -465,15 +469,15 @@ var VS='#version 300 es\n'+
 var FS=['#version 300 es',
 'precision highp float;',
 'in vec3 vP;in vec3 vN;in float vA;in float vI;out vec4 O;',
-'uniform vec3 uE,uL,uF;uniform vec2 uYaw;uniform float uH,uR,uFoot,uTable,uFloor,uWH,uW,uLW;uniform float uO['+NT+'];uniform float uI['+NT+'];',
+'uniform vec3 uE,uL,uF;uniform vec2 uYaw;uniform float uRec,uH,uR,uFoot,uTable,uFloor,uWH,uW,uLW;uniform float uO['+NT+'];uniform float uI['+NT+'];',
 'float h3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}',
 'float ns(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec2 e=vec2(0,1);',
 ' return mix(mix(mix(h3(i),h3(i+e.yxx),f.x),mix(h3(i+e.xyx),h3(i+e.yyx),f.x),f.y),mix(mix(h3(i+e.xxy),h3(i+e.yxy),f.x),mix(h3(i+e.xyy),h3(i+e.yyy),f.x),f.y),f.z);}',
 'float tab(bool inn,float y){float x=clamp(y/uH,0.,1.)*float('+(NT-1)+');int i=int(min(x,float('+(NT-2)+')));float f=x-float(i);return inn?mix(uI[i],uI[i+1],f):mix(uO[i],uO[i+1],f);}',
 // schaduw: loopt van punt naar lamp en kijkt of de wand in de weg zit
-'float shade(vec3 p,bool inn){float T=(uH-p.y)/uL.y;if(T<=0.)return 1.;float m=1.;float j=h3(vec3(gl_FragCoord.xy,1.))*.9;',
-' for(int i=0;i<30;i++){float t=T*(float(i)+.1+j)/30.;vec3 q=p+uL*t;float r=length(q.xz);float R=tab(inn,q.y);if(inn?q.y<uFloor+uH*.07:q.y-p.y<uH*.034)continue;',
-'  float d=inn?r-R:R-r;float w=1.+t*.10;m=min(m,1.-smoothstep(-w*.4,w,d-1.2));}return m;}',
+'float shade(vec3 p,bool inn,bool lid){bool rec=uRec>.5&&(inn||lid);bool I=inn&&!rec;float T=(uH-p.y)/uL.y;if(T<=0.)return 1.;float m=1.;float j=h3(vec3(gl_FragCoord.xy,1.))*.9;',
+' for(int i=0;i<30;i++){float t=T*(float(i)+.1+j)/30.;vec3 q=p+uL*t;float r=length(q.xz);float R=tab(inn||rec,q.y);if(I?q.y<uFloor+uH*.07:q.y-p.y<uH*.034)continue;',
+'  float d=I?r-R:R-r;float w=1.+t*.10;m=min(m,1.-smoothstep(-w*.4,w,d-1.2));}return m;}',
 // massief hout: draad ligt dwars (haaks op de draaias), jaarringen staan haaks op de rand; hart van de stam ligt opzij
 'vec3 wood(vec3 p,vec3 n,float oak,out float gl){',
 ' p=p.xzy;n=n.xzy;vec3 q=p;q.x+=40.;float P=uR+150.;',
@@ -499,14 +503,14 @@ var FS=['#version 300 es',
 ' vec3 a2=normalize(vec3(.9,.35,-.35));float b2=smoothstep(.30+s,.0,length(d-a2));return c+vec3(2.1,1.95,1.75)*b*(1.-r*.5)+vec3(.8,.62,.45)*b2;}',
 'vec3 tone(vec3 x){x*=1.02;x=(x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);return pow(clamp(x,0.,1.),vec3(1./2.2));}',
 'void main(){vec3 V=normalize(uE-vP);vec3 LC=vec3(2.55,2.28,1.92);',
-' if(uTable>.5){float r=length(vP.xz);float sh=shade(vP+vec3(0,.01,0),false);',
+' if(uTable>.5){float r=length(vP.xz);float sh=shade(vP+vec3(0,.01,0),false,false);',
 '  float g=max(r-uFoot,0.);float ao=1.-.80*exp(-g/(uWH*.30))*(1.-smoothstep(uR*.95,uR*1.5,r)*.6)-.22*exp(-max(r-uR,0.)/(uH*.6));ao=clamp(ao,.04,1.);',
 '  vec3 b=vec3(.043,.031,.0245);float fall=1.-smoothstep(uR*1.0,uR*4.2,length(vP.xz-vec2(-.15,.1)*uR));',
 '  vec3 c=b*(.50*ao+LC*uL.y*sh*.62*1.);vec3 bg=b*1.15;c=mix(bg,c,fall);O=vec4(tone(c),1.);',
 '  O.rgb+=(h3(vec3(gl_FragCoord.xy,3.))-.5)/255.;return;}',
 ' vec3 n=normalize(vN);if(dot(n,V)<0.)n=normalize(n-V*dot(n,V)*1.02);',
 ' vec3 wp=vec3(vP.x*uYaw.x-vP.z*uYaw.y,vP.y,vP.x*uYaw.y+vP.z*uYaw.x);vec3 wn=vec3(n.x*uYaw.x-n.z*uYaw.y,n.y,n.x*uYaw.y+n.z*uYaw.x);',
-' float ro;bool lid=vI>1.5,inn=vI>.5&&!lid;if(lid)wp=vec3(wp.z,wp.y-37.,wp.x)+vec3(23.,0.,31.);vec3 al=wood(wp,lid?wn.zyx:wn,lid?uLW:uW,ro);float sh=shade(vP+n*.6,inn);',
+' float ro;bool lid=vI>1.5,inn=vI>.5&&!lid;if(lid)wp=vec3(wp.z,wp.y-37.,wp.x)+vec3(23.,0.,31.);vec3 al=wood(wp,lid?wn.zyx:wn,lid?uLW:uW,ro);float sh=shade(vP+n*.6,inn,lid);',
 ' float nl=max(dot(n,uL),0.);vec3 H=normalize(uL+V);float nh=max(dot(n,H),0.),nv=max(dot(n,V),.02),vh=max(dot(V,H),0.);',
 ' float a=ro*ro,a2=a*a,D=a2/(3.1416*pow(nh*nh*(a2-1.)+1.,2.)),k=(ro+1.)*(ro+1.)/8.;float G=1./((nl*(1.-k)+k)*(nv*(1.-k)+k)*4.);',
 ' float F=.04+.96*pow(1.-vh,5.);float Fe=.04+(1.-ro)*.55*pow(1.-nv,5.);',
@@ -530,7 +534,7 @@ var GLV=(function(){
     if(!ok){gl=null;return false;}
     gl.bindAttribLocation(prog,0,'aP');gl.bindAttribLocation(prog,1,'aN');gl.linkProgram(prog);
     if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(prog));gl=null;return false;}
-    ['uM','uE','uL','uYaw','uH','uR','uFoot','uTable','uFloor','uWH','uW','uLW','uO','uI'].forEach(function(n){U[n]=gl.getUniformLocation(prog,n);});
+    ['uRec','uM','uE','uL','uYaw','uH','uR','uFoot','uTable','uFloor','uWH','uW','uLW','uO','uI'].forEach(function(n){U[n]=gl.getUniformLocation(prog,n);});
     vao=gl.createVertexArray();gl.bindVertexArray(vao);
     buf=gl.createBuffer();ibo=gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ibo);
@@ -542,11 +546,13 @@ var GLV=(function(){
     var o=[],n=[],top=0,m=p.rim.length;
     p.rim.forEach(function(v,i){if(v[1]>p.rim[top][1])top=i;});
     var A=p.rim.slice(0,top+1).reverse().concat(p.outer),B=p.rim.slice(top).concat(p.inner);p.top=top;
-    if(p.lid)A=p.lid.cap.slice().reverse().concat(p.lid.knob.slice().reverse(),p.lid.body.slice().reverse(),A);
+    var K=p.lid?p.lid.cap.slice().reverse().concat(p.lid.knob.slice().reverse(),p.lid.body.slice().reverse()):null,rec=p.lid&&p.lid.inset;
+    if(p.lid&&!rec)A=K.concat(A);
     for(var i=0;i<NT;i++){
       var y=p.Ht*i/(NT-1),a=radiusAt(A,y),b=radiusAt(B,y);
       if(a===null)a=y<p.fh+1?p.f:p.rim[top][0];
-      if(p.lid&&y>p.lid.b)b=0;
+      if(rec){if(y>p.H)a=radiusAt(K,y);b=y>p.lid.b?radiusAt(K,y)||0:0;}
+      else if(p.lid&&y>p.lid.b)b=0;
       if(b===null)b=y<=p.floorY?0:p.rim[top][0];
       o.push(a);n.push(b);
     }
@@ -554,7 +560,7 @@ var GLV=(function(){
   }
   // omgevingslicht per profielpunt: hoeveel vrije hemel ziet dit punt
   var DIR=[];(function(){var M=56,g=Math.PI*(3-Math.sqrt(5));for(var i=0;i<M;i++){var z=Math.sqrt((i+0.5)/M),r=Math.sqrt(1-z*z);DIR.push([Math.cos(i*g)*r,Math.sin(i*g)*r,z]);}})();
-  function ao(r,y,nr,ny,p,T){
+  function ao(r,y,nr,ny,p,T,top){
     var sum=0,span=p.R*2;
     r+=nr*1.2;y+=ny*1.2;
     for(var d=0;d<DIR.length;d++){
@@ -565,7 +571,7 @@ var GLV=(function(){
         if(yy<0){vis=0.25;break;}
         var rr=Math.hypot(r+x*t,z*t),q=yy/p.Ht*(NT-1),k=Math.min(NT-2,q|0),f=q-k;
         var ro=T.o[k]+(T.o[k+1]-T.o[k])*f,ri=T.i[k]+(T.i[k+1]-T.i[k])*f;
-        if(rr<ro-0.3&&rr>ri+0.3){vis=0.12;break;}
+        if(top?rr<ri-0.3:p.lid&&p.lid.inset?rr<ro-0.3:rr<ro-0.3&&rr>ri+0.3){vis=0.12;break;}
       }
       sum+=vis;
     }
@@ -587,7 +593,7 @@ var GLV=(function(){
         var A=q[Math.max(0,i-1)],B=q[Math.min(n-1,i+1)],dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1,nr=dy/l,ny=-dx/l;
         if(sg.io&&i===n-1){nr=0;ny=1;}
         var flag=sg.lid?2:sg.io&&i>=sg.io?1:0;
-        var a=sg.io||sg.lid||q[i][1]>0&&q[i][0]>=p.fo?ao(q[i][0],q[i][1],nr,ny,p,T):0.1;
+        var a=sg.io||sg.lid||q[i][1]>0&&q[i][0]>=p.fo?ao(q[i][0],q[i][1],nr,ny,p,T,flag&&p.lid&&p.lid.inset):0.1;
         for(var j=0;j<=NS;j++){
           var th=j/NS*Math.PI*2,C=Math.cos(th),Sn=Math.sin(th);
           V.push(q[i][0]*C,q[i][1],q[i][0]*Sn,a,nr*C,ny,nr*Sn,flag);
@@ -617,7 +623,7 @@ var GLV=(function(){
     gl.useProgram(prog);gl.bindVertexArray(vao);
     var l=[-0.55,0.92,0.18],q=Math.hypot(l[0],l[1],l[2]);
     gl.uniformMatrix4fv(U.uM,false,M);gl.uniform3f(U.uE,E[0],E[1],E[2]);gl.uniform3f(U.uL,l[0]/q,l[1]/q,l[2]/q);
-    gl.uniform2f(U.uYaw,Math.cos(yaw),Math.sin(yaw));gl.uniform1f(U.uH,P.Ht);gl.uniform1f(U.uWH,P.H);gl.uniform1f(U.uW,S.wood==='eiken'?1:0);gl.uniform1f(U.uLW,S.lid==='eiken'?1:0);gl.uniform1f(U.uR,P.R);gl.uniform1f(U.uFoot,P.f);gl.uniform1f(U.uFloor,P.floorY);
+    gl.uniform2f(U.uYaw,Math.cos(yaw),Math.sin(yaw));gl.uniform1f(U.uRec,P.lid&&P.lid.inset?1:0);gl.uniform1f(U.uH,P.Ht);gl.uniform1f(U.uWH,P.H);gl.uniform1f(U.uW,S.wood==='eiken'?1:0);gl.uniform1f(U.uLW,S.lid==='eiken'?1:0);gl.uniform1f(U.uR,P.R);gl.uniform1f(U.uFoot,P.f);gl.uniform1f(U.uFloor,P.floorY);
     gl.uniform1fv(U.uO,new Float32Array(P.T.o));gl.uniform1fv(U.uI,new Float32Array(P.T.i));
     gl.uniform1f(U.uTable,1);gl.drawElements(gl.TRIANGLES,tcnt,gl.UNSIGNED_INT,cnt*4);
     gl.uniform1f(U.uTable,0);gl.drawElements(gl.TRIANGLES,cnt,gl.UNSIGNED_INT,0);
