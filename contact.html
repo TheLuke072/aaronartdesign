@@ -369,7 +369,7 @@ document.getElementById('commission-form').addEventListener('submit', async func
   try {
     var resp=await fetch(this.action,{method:'POST',body:new FormData(this),headers:{'Accept':'application/json'}});
     if(resp.ok){
-      this.innerHTML='<p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;line-height:1.6">'+(lang==='nl'?'Bedankt! Ik neem binnen twee dagen contact op.':'Thank you! I'll be in touch within two days.')+'</p>';
+      this.innerHTML='<p style="font-family:\'Cormorant Garamond\',serif;font-size:1.2rem;line-height:1.6">'+(lang==='nl'?'Bedankt! Ik neem binnen twee dagen contact op.':'Thank you! I\'ll be in touch within two days.')+'</p>';
     } else {
       status.textContent=lang==='nl'?'Er ging iets mis — probeer opnieuw.':'Something went wrong — please try again.';
       status.style.display='block'; btn.disabled=false; btn.textContent=TX[lang].submit;
@@ -381,6 +381,12 @@ document.getElementById('commission-form').addEventListener('submit', async func
 });
 
 document.addEventListener('DOMContentLoaded', function(){ setLang(lang); });
+
+// Aanvraag uit de configurator alvast invullen
+(function(){
+  var m=new URLSearchParams(location.search).get('msg'),el=document.getElementById('cf-message');
+  if(m&&el)el.value=m.slice(0,2000);
+})();
 </script>
 </body>
 </html>

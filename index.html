@@ -343,6 +343,7 @@ async function submitInterest(e){
       }` })
     });
     const data = await resp.json();
+    if (!resp.ok || data.errors) throw new Error('Shopify');
     const errors = data?.data?.customerCreate?.customerUserErrors;
     if (errors && errors.length > 0) {
       const errMsg = errors[0].message;
@@ -354,7 +355,7 @@ async function submitInterest(e){
       }
     } else {
       document.getElementById('interest-form').innerHTML =
-        '<p style="font-size:1.1rem;font-family:'Cormorant Garamond',serif">Bedankt ' + name.split(' ')[0] + '! Je hoort het als eerste. 🌿</p>';
+        '<p style="font-size:1.1rem;font-family:\'Cormorant Garamond\',serif">Bedankt ' + name.split(' ')[0] + '! Je hoort het als eerste. 🌿</p>';
       return;
     }
   } catch(err) {
