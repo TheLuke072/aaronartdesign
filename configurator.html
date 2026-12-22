@@ -296,11 +296,8 @@ footer ul{list-style:none;display:flex;gap:24px;letter-spacing:.16em;text-transf
         <div class="srow"><span class="rn" id="lbl-curve2">Curve</span><input type="range" id="s-curve" min="0" max="100" step="5" value="50"><span class="rv" id="o-curve">50%</span></div>
       </div>
 
-      <div class="grp">
-        <div class="gt" id="lbl-finish">Hout en afwerking</div>
-        <div class="opt"><span class="rn" id="lbl-wood">Hout</span><div class="seg"><button type="button" data-k="wood" data-v="essen"></button><button type="button" data-k="wood" data-v="eiken"></button></div></div>
-        <div class="opt"><span class="rn" id="lbl-rib">Buitenkant</span><div class="seg"><button type="button" data-k="rib" data-v="false"></button><button type="button" data-k="rib" data-v="true"></button></div></div>
-        <div class="opt" id="row-lid"><span class="rn" id="lbl-lid">Deksel</span><div class="seg"><button type="button" data-k="lid" data-v="geen"></button><button type="button" data-k="lid" data-v="essen"></button><button type="button" data-k="lid" data-v="eiken"></button></div></div>
+      <div class="grp" id="grp-lid">
+        <div class="opt"><span class="rn" id="lbl-lid">Deksel</span><div class="seg"><button type="button" data-k="lid" data-v="geen"></button><button type="button" data-k="lid" data-v="essen"></button></div></div>
       </div>
 
       <div class="pc">
@@ -337,7 +334,7 @@ footer ul{list-style:none;display:flex;gap:24px;letter-spacing:.16em;text-transf
 </div>
 
 <div class="cfg-note" id="cfg-note">
-  De configurator geeft een impressie van de vorm en een richtprijs. Nerf en kleur van essen en eiken verschillen per stuk. Wanddiktes, voetafmetingen en de uiteindelijke vorm worden in overleg bepaald op basis van het beschikbare hout. Elk stuk is uniek — de nerf en kleur van het hout bepalen mede de uiteindelijke schoonheid van het stuk.
+  De configurator geeft een impressie van de vorm en een richtprijs. De weergave is een impressie in essen; de houtsoort bepalen we in overleg. Wanddiktes, voetafmetingen en de uiteindelijke vorm worden in overleg bepaald op basis van het beschikbare hout. Elk stuk is uniek — de nerf en kleur van het hout bepalen mede de uiteindelijke schoonheid van het stuk.
 </div>
 
 <footer>
@@ -354,7 +351,7 @@ footer ul{list-style:none;display:flex;gap:24px;letter-spacing:.16em;text-transf
 </footer>
 
 <script>
-var S={diam:260,h:85,wall:9,bot:14,foot:80,curve:55,shape:'klassiek',cat:'schaal',wood:'essen',lid:'geen',rib:false};
+var S={diam:260,h:85,wall:9,bot:14,foot:80,curve:55,shape:'klassiek',cat:'schaal',wood:'essen',lid:'geen'};
 
 /* ---------- Profiel: één vloeiende buitencurve, binnenkant volgt op wanddikte ----------
    r = straal in mm, y = hoogte boven de tafel in mm. */
@@ -378,7 +375,7 @@ function eff(s){ // maten die elkaar fysiek in de weg zitten begrenzen
 }
 
 function profile(s,N){
-  N=N||(s.rib?280:72);var SH=SHAPES[s.shape];
+  N=N||72;var SH=SHAPES[s.shape];
   var e=eff(s),R=e.R,H=e.H,w=e.wall,f=e.f;
   var fh=Math.max(1.5,Math.min(H*0.06,e.bot*0.45,6));
   var lip=w*0.32,Hb=H-fh-lip,c=s.curve/100;
@@ -424,7 +421,6 @@ function profile(s,N){
   var ks=(H-e.bot)/(tp-e.bot);
   o.concat(rim,inn).forEach(function(v){if(v[1]>e.bot)v[1]=e.bot+(v[1]-e.bot)*ks;});
   floorY=inn[inn.length-1][1];
-  if(s.rib)o=ribbed(o,L,w);
   var lid=!SH.nolid&&s.lid&&s.lid!=='geen'?makeLid(rim,inn,H):null;
   var ring=Math.max(3,Math.min(f*0.22,9)),fo=f*0.985;
   return {outer:o,inner:inn,rim:rim,f:f,fo:fo,fi:Math.max(0,fo-ring),fh:fh,floorY:floorY,R:R,H:H,Ht:lid?lid.top:H,lid:lid,wall:w,bot:e.bot};
@@ -441,16 +437,6 @@ function cupInner(o,yTop,fl,w){
     out.push([z<1?run*Math.pow(1-Math.pow(1-z,2.2),1/2.2):run,y]);
   }
   return out;
-}
-// gedraaide ribbels aan de buitenkant
-function ribbed(o,L,w){
-  var N=o.length-1,g=Math.min(2,w*0.34),T=L[N];
-  function st(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);}
-  return o.map(function(v,i){
-    var A=o[Math.max(0,i-1)],B=o[Math.min(N,i+1)],dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1,u=L[i]/T;
-    var d=g*st(0.10,0.15,u)*(1-st(0.84,0.90,u))*(1-Math.pow(Math.abs(Math.sin(Math.PI*L[i]/7.5)),0.6));
-    return [v[0]+dy/l*d,v[1]-dx/l*d];
-  });
 }
 // gebold deksel met klein uitlopend knopje, valt net binnen de rand
 function makeLid(rim,inn,H){
@@ -746,14 +732,14 @@ function pick(key){
 function refresh(){
   document.querySelectorAll('#sg .sb').forEach(function(x){x.classList.toggle('active',x.dataset.shape===S.shape);x.hidden=SHAPES[x.dataset.shape].cat!==S.cat;});
   document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',String(S[x.dataset.k])===x.dataset.v);});
-  document.getElementById('row-lid').hidden=!!SHAPES[S.shape].nolid;
+  document.getElementById('grp-lid').hidden=!!SHAPES[S.shape].nolid;
   syncSliders();draw();calcP();
 }
 document.querySelectorAll('.seg button').forEach(function(x){
   x.addEventListener('click',function(){
     var k=x.dataset.k,v=x.dataset.v;
     if(k==='cat'){if(S.cat===v)return;S.cat=v;pick(v==='pot'?'cilinder':'klassiek');return;}
-    S[k]=k==='rib'?v==='true':v;refresh();
+    S[k]=v;refresh();
   });
 });
 Object.keys(SHAPES).forEach(function(key){
@@ -771,7 +757,6 @@ Object.keys(SHAPES).forEach(function(key){
   btn.addEventListener('click',function(){pick(key);});
 });
 function lidOn(){return S.lid!=='geen'&&!SHAPES[S.shape].nolid;}
-var WN={essen:['Essen','Ash'],eiken:['Eiken','Oak'],geen:['Geen','None']};
 
 function showView(v){
   document.getElementById('stage').dataset.view=v;
@@ -802,7 +787,7 @@ function exportPNG(){
   var nm=document.querySelector('#sg .sb.active span').textContent;
   txt(nm,x,y+12,'500 44px'+serif,'#efe6d8');y+=52;
   [[en?'Diameter':'Diameter',S.diam+' mm'],[en?'Height':'Hoogte',S.h+' mm'],[en?'Wall thickness':'Wanddikte',Math.round(e.wall)+' mm'],
-   [en?'Base thickness':'Bodemdikte',Math.round(e.bot)+' mm'],[en?'Foot width':'Voetbreedte',Math.round(e.f*2)+' mm'],[en?'Wood':'Hout',WN[S.wood][en?1:0]],[en?'Finish':'Afwerking',(S.rib?(en?'Ribbed':'Ribbels'):(en?'Smooth':'Glad'))+(lidOn()?', '+(en?'lid ':'deksel ')+WN[S.lid][en?1:0].toLowerCase():'')]].forEach(function(s){
+   [en?'Base thickness':'Bodemdikte',Math.round(e.bot)+' mm'],[en?'Foot width':'Voetbreedte',Math.round(e.f*2)+' mm'],['Curve',S.curve+'%'],[en?'Lid':'Deksel',lidOn()?(en?'Yes':'Ja'):(en?'No':'Nee')]].forEach(function(s){
     c.fillStyle='rgba(239,230,216,.18)';c.fillRect(x,y,r-x,1);
     txt(s[0],x,y+30,'300 20px'+sans,dimc);txt(s[1],r,y+30,'500 20px'+sans,'#efe6d8','right');y+=44;
   });
@@ -837,14 +822,14 @@ function setLang(l){
         price_lbl:'Indicatieve prijs',price_note:'Na overleg definitief',
         offer:'Vraag offerte aan ↗',download:'↓ Download als afbeelding',
         diam:'Diameter',h:'Hoogte',wall:'Wanddikte',bot:'Bodemdikte',foot:'Voetbreedte',curve:'Curve',
-        note:'De configurator geeft een impressie van de vorm en een richtprijs. Nerf en kleur van essen en eiken verschillen per stuk. Wanddiktes, voetafmetingen en de uiteindelijke vorm worden in overleg bepaald op basis van het beschikbare hout. Elk stuk is uniek — de nerf en kleur van het hout bepalen mede de uiteindelijke schoonheid van het stuk.',
+        note:'De configurator geeft een impressie van de vorm en een richtprijs. De weergave is een impressie in essen; de houtsoort bepalen we in overleg. Wanddiktes, voetafmetingen en de uiteindelijke vorm worden in overleg bepaald op basis van het beschikbare hout. Elk stuk is uniek — de nerf en kleur van het hout bepalen mede de uiteindelijke schoonheid van het stuk.',
         shapes:{klassiek:'Klassiek',ondiep:'Ondiep',diep:'Diep',recht:'Recht',bol:'Bol',breed:'Brede rand',voet:'Op voet',cilinder:'Cilinder',bolpot:'Bolpot',kelk:'Kelk',taille:'Vaas'}},
     en:{title:'Bowl configurator',desc:'Design the shape of your bowl or pot and request an indicative price. The final price is set after consultation — every piece is unique and depends on available wood.',
         shape:'Base shape',dims:'Dimensions',curve_lbl:'Shape curve',
         price_lbl:'Indicative price',price_note:'Final price after consultation',
         offer:'Request a quote ↗',download:'↓ Download as image',
         diam:'Diameter',h:'Height',wall:'Wall thickness',bot:'Base thickness',foot:'Foot width',curve:'Curve',
-        note:'The configurator gives an impression of the shape and a guide price. The grain and colour of ash and oak differ per piece. Wall thicknesses, foot dimensions and the final shape are determined in consultation based on available wood. Every piece is unique — the grain and colour of the wood determine the final beauty of the piece.',
+        note:'The configurator gives an impression of the shape and a guide price. The preview is an impression in ash; we choose the wood together. Wall thicknesses, foot dimensions and the final shape are determined in consultation based on available wood. Every piece is unique — the grain and colour of the wood determine the final beauty of the piece.',
         shapes:{klassiek:'Classic',ondiep:'Shallow',diep:'Deep',recht:'Straight',bol:'Round',breed:'Wide rim',voet:'Footed',cilinder:'Cylinder',bolpot:'Round pot',kelk:'Goblet',taille:'Vase'}}
   };
   var ct=confT[l];
@@ -860,10 +845,10 @@ function setLang(l){
   });
   var vt={nl:{'lbl-wand':'Wand','tab-sec':'Doorsnede','view-hint':'Sleep om te draaien'},
           en:{'lbl-wand':'Wall','tab-sec':'Cross-section','view-hint':'Drag to rotate'}}[l];
-  var sv=l==='nl'?{schaal:'Schalen',pot:'Potjes','false':'Glad','true':'Ribbels'}:{schaal:'Bowls',pot:'Pots','false':'Smooth','true':'Ribbed'};
-  document.querySelectorAll('.seg button').forEach(function(x){var v=x.dataset.v;x.textContent=sv[v]||WN[v][l==='nl'?0:1];});
-  if(l==='en'){vt['lbl-finish']='Wood and finish';vt['lbl-wood']='Wood';vt['lbl-rib']='Outside';vt['lbl-lid']='Lid';}
-  else{vt['lbl-finish']='Hout en afwerking';vt['lbl-wood']='Hout';vt['lbl-rib']='Buitenkant';vt['lbl-lid']='Deksel';}
+  var sv=l==='nl'?{schaal:'Schalen',pot:'Potjes',geen:'Zonder',essen:'Met deksel'}:{schaal:'Bowls',pot:'Pots',geen:'Without',essen:'With lid'};
+  document.querySelectorAll('.seg button').forEach(function(x){x.textContent=sv[x.dataset.v];});
+  if(l==='en'){vt['lbl-lid']='Lid';}
+  else{vt['lbl-lid']='Deksel';}
   Object.keys(vt).forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=vt[id];});
   window._lang=l;
   draw();
@@ -876,7 +861,7 @@ function setLang(l){
 
 function doSend(){
   var e=eff(S);
-  var msg='Offerte aanvraag via configurator:\n• Vorm: '+SHAPES[S.shape].label+'\n• Hout: '+WN[S.wood][0]+'\n• Buitenkant: '+(S.rib?'Ribbels':'Glad')+'\n• Deksel: '+(lidOn()?WN[S.lid][0]:'Geen')+'\n• Diameter: '+S.diam+' mm\n• Hoogte: '+S.h+' mm\n• Wanddikte: '+Math.round(e.wall)+' mm\n• Bodemdikte: '+Math.round(e.bot)+' mm\n• Voetbreedte: '+Math.round(e.f*2)+' mm\n\nIndicatieve prijs: '+document.getElementById('price').textContent+(lidOn()?' (excl. deksel)':'')+'';
+  var msg='Offerte aanvraag via configurator:\n• Vorm: '+SHAPES[S.shape].label+'\n• Deksel: '+(lidOn()?'Ja':'Nee')+'\n• Diameter: '+S.diam+' mm\n• Hoogte: '+S.h+' mm\n• Wanddikte: '+Math.round(e.wall)+' mm\n• Bodemdikte: '+Math.round(e.bot)+' mm\n• Voetbreedte: '+Math.round(e.f*2)+' mm\n\nIndicatieve prijs: '+document.getElementById('price').textContent+(lidOn()?' (excl. deksel)':'')+'';
   window.location.href='contact.html?msg='+encodeURIComponent(msg);
 }
 
