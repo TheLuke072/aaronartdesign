@@ -733,6 +733,7 @@ function refresh(){
   document.querySelectorAll('#sg .sb').forEach(function(x){x.classList.toggle('active',x.dataset.shape===S.shape);x.hidden=SHAPES[x.dataset.shape].cat!==S.cat;});
   document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',String(S[x.dataset.k])===x.dataset.v);});
   document.getElementById('grp-lid').hidden=!!SHAPES[S.shape].nolid;
+  document.getElementById('s-diam').max=S.cat==='pot'?200:400;
   syncSliders();draw();calcP();
 }
 document.querySelectorAll('.seg button').forEach(function(x){
@@ -766,10 +767,11 @@ function showView(v){
 }
 
 function calcP(){
-  // richtprijs: € 2 per cm diameter (20 cm = € 40, 30 cm = € 60); bij potjes telt de grootste maat
-  var cm=(S.cat==='pot'?Math.max(S.diam,S.h):S.diam)/10,en=window._lang==='en',n=document.getElementById('price-note');
-  document.getElementById('price').textContent='€ '+Math.round(cm*2);
-  n.textContent=lidOn()?(en?'Excl. lid, final after consultation':'Excl. deksel, na overleg definitief'):(en?'Final price after consultation':'Na overleg definitief');
+  // richtprijs: schaal € 2 per cm diameter, potje vaste prijs (maat maakt weinig uit), deksel vaste toeslag
+  var PRIJS={perCm:2,potje:30,deksel:15};
+  var p=(S.cat==='pot'?PRIJS.potje:S.diam/10*PRIJS.perCm)+(lidOn()?PRIJS.deksel:0),en=window._lang==='en';
+  document.getElementById('price').textContent='€ '+Math.round(p);
+  document.getElementById('price-note').textContent=lidOn()?(en?'Incl. lid, final after consultation':'Incl. deksel, na overleg definitief'):(en?'Final price after consultation':'Na overleg definitief');
 }
 
 /* ---------- Afbeelding downloaden ---------- */
@@ -795,7 +797,7 @@ function exportPNG(){
   c.fillStyle='rgba(201,138,61,.5)';c.fillRect(x,785,r-x,1);
   txt(en?'Indicative price':'Indicatieve prijs',x,825,'300 20px'+sans,dimc);
   txt(document.getElementById('price').textContent,r,836,'600 48px'+serif,'#c98a3d','right');
-  txt((lidOn()?(en?'Excluding lid. ':'Exclusief deksel. '):'')+(en?'Final price after consultation. Impression: every piece of wood is unique.':'Prijs na overleg definitief. Impressie: elk stuk hout is uniek.'),x,872,(lidOn()?'300 13px':'300 15px')+sans,dimc);
+  txt((lidOn()?(en?'Including lid. ':'Inclusief deksel. '):'')+(en?'Final price after consultation. Impression: every piece of wood is unique.':'Prijs na overleg definitief. Impressie: elk stuk hout is uniek.'),x,872,(lidOn()?'300 13px':'300 15px')+sans,dimc);
   txt('aaronartdesign.nl  ·  aaronartdesigns@gmail.com',60,H-46,'300 18px'+sans,dimc);
   txt(new Date().toLocaleDateString(en?'en-GB':'nl-NL',{day:'numeric',month:'long',year:'numeric'}),r,H-46,'300 18px'+sans,dimc,'right');
   var a=document.createElement('a');a.download=S.cat==='pot'?'pot-configuratie.png':'schaal-configuratie.png';a.href=ec.toDataURL('image/png');a.click();
@@ -861,7 +863,7 @@ function setLang(l){
 
 function doSend(){
   var e=eff(S);
-  var msg='Offerte aanvraag via configurator:\n• Vorm: '+SHAPES[S.shape].label+'\n• Deksel: '+(lidOn()?'Ja':'Nee')+'\n• Diameter: '+S.diam+' mm\n• Hoogte: '+S.h+' mm\n• Wanddikte: '+Math.round(e.wall)+' mm\n• Bodemdikte: '+Math.round(e.bot)+' mm\n• Voetbreedte: '+Math.round(e.f*2)+' mm\n\nIndicatieve prijs: '+document.getElementById('price').textContent+(lidOn()?' (excl. deksel)':'')+'';
+  var msg='Offerte aanvraag via configurator:\n• Vorm: '+SHAPES[S.shape].label+'\n• Deksel: '+(lidOn()?'Ja':'Nee')+'\n• Diameter: '+S.diam+' mm\n• Hoogte: '+S.h+' mm\n• Wanddikte: '+Math.round(e.wall)+' mm\n• Bodemdikte: '+Math.round(e.bot)+' mm\n• Voetbreedte: '+Math.round(e.f*2)+' mm\n\nIndicatieve prijs: '+document.getElementById('price').textContent+(lidOn()?' (incl. deksel)':'')+'';
   window.location.href='contact.html?msg='+encodeURIComponent(msg);
 }
 
