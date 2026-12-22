@@ -8,11 +8,11 @@
 <link rel="apple-touch-icon" href="favicon-48.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ontwerp je eigen houten schaal of potje in 3D | Aäron Art &amp; Design</title>
-<meta name="description" content="Stel zelf een handgedraaide houten schaal of potje samen. Kies vorm, maat en deksel, bekijk het in 3D en zie direct een richtprijs. Gemaakt in Heiloo.">
+<meta name="description" content="Stel zelf een handgedraaide houten schaal, potje of waxinelichthouder samen. Kies vorm, maat en deksel, bekijk het in 3D en zie direct een richtprijs. Gemaakt in Heiloo.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.aaronartdesign.nl/configurator.html">
 <meta property="og:title" content="Ontwerp je eigen houten schaal of potje in 3D | Aäron Art &amp; Design">
-<meta property="og:description" content="Stel zelf een handgedraaide houten schaal of potje samen. Kies vorm, maat en deksel, bekijk het in 3D en zie direct een richtprijs. Gemaakt in Heiloo.">
+<meta property="og:description" content="Stel zelf een handgedraaide houten schaal, potje of waxinelichthouder samen. Kies vorm, maat en deksel, bekijk het in 3D en zie direct een richtprijs. Gemaakt in Heiloo.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.aaronartdesign.nl/configurator.html">
 <meta property="og:image" content="https://www.aaronartdesign.nl/images/configurator-voorbeeld.jpg">
@@ -20,7 +20,7 @@
 <meta property="og:site_name" content="Aäron Art &amp; Design">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ontwerp je eigen houten schaal of potje in 3D | Aäron Art &amp; Design">
-<meta name="twitter:description" content="Stel zelf een handgedraaide houten schaal of potje samen. Kies vorm, maat en deksel, bekijk het in 3D en zie direct een richtprijs. Gemaakt in Heiloo.">
+<meta name="twitter:description" content="Stel zelf een handgedraaide houten schaal, potje of waxinelichthouder samen. Kies vorm, maat en deksel, bekijk het in 3D en zie direct een richtprijs. Gemaakt in Heiloo.">
 <meta name="twitter:image" content="https://www.aaronartdesign.nl/images/configurator-voorbeeld.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
@@ -284,7 +284,7 @@ footer ul{list-style:none;display:flex;gap:24px;letter-spacing:.16em;text-transf
 <div class="cfg-wrap">
   <div class="cfg-intro">
     <h1 id="cfg-title">Schaalconfigurator <span class="beta-badge">Beta</span></h1>
-    <p id="cfg-desc">Stel de vorm van jouw schaal of potje in en vraag een indicatieve prijs aan. De definitieve prijs wordt vastgesteld na overleg — elk stuk is uniek en hangt af van het beschikbare hout.</p>
+    <p id="cfg-desc">Stel de vorm van jouw schaal, potje of waxinelichthouder in en vraag een indicatieve prijs aan. De definitieve prijs wordt vastgesteld na overleg — elk stuk is uniek en hangt af van het beschikbare hout.</p>
   </div>
 
   <div class="cfg">
@@ -292,8 +292,9 @@ footer ul{list-style:none;display:flex;gap:24px;letter-spacing:.16em;text-transf
 
       <div class="grp">
         <div class="gt" id="lbl-shape">Basisvorm</div>
-        <div class="seg" style="margin-bottom:10px"><button type="button" data-k="cat" data-v="schaal"></button><button type="button" data-k="cat" data-v="pot"></button></div>
+        <div class="seg" style="margin-bottom:10px"><button type="button" data-k="cat" data-v="schaal"></button><button type="button" data-k="cat" data-v="pot"></button><button type="button" data-k="cat" data-v="licht"></button></div>
         <div class="sg" id="sg"></div>
+        <p id="tea-note" hidden style="font-size:.8rem;opacity:.75;margin-top:10px;line-height:1.5"></p>
       </div>
 
       <div class="grp">
@@ -337,7 +338,7 @@ footer ul{list-style:none;display:flex;gap:24px;letter-spacing:.16em;text-transf
       <div class="dl">
         <span><span id="lbl-dia-sym">Ø</span> <b id="dd"></b> mm</span>
         <span><span id="lbl-h-sym">H</span> <b id="dh"></b> mm</span>
-        <span><span id="lbl-wand">Wand</span> <b id="dw"></b> mm</span>
+        <span id="dl-wall"><span id="lbl-wand">Wand</span> <b id="dw"></b> mm</span>
       </div>
     </div>
   </div>
@@ -378,15 +379,52 @@ var SHAPES={
   cilinder:{cat:'pot',label:'Cilinder',defCurve:50,pre:[100,115,84],fmax:0.94,ctrl:function(R,H,c,f){return [[R*(0.92+0.16*c),H*0.80],[f+(R-f)*(0.70+0.60*c),H]];}},
   bolpot:{cat:'pot',label:'Bolpot',defCurve:45,pre:[100,75,40],ctrl:function(R,H,c,f){return [[R*(1.45+0.95*c),H*0.12],[f+(R-f)*(1.00+0.60*c),H]];}},
   kelk:{cat:'pot',label:'Kelk',defCurve:50,pre:[100,85,56],fmax:0.9,cup:0.66,ctrl:function(R,H,c,f){return [[R*(0.55+0.60*c),H*0.68],[f*(0.75-0.60*c),H*0.50]];}},
-  taille:{cat:'pot',label:'Vaas',defCurve:40,pre:[95,165,84],fmax:0.96,cup:0.90,nolid:1,ctrl:function(R,H,c,f){return [[R*(0.75-0.62*c),H*0.40],[f*(0.75-0.62*c),H*0.64]];}}
+  taille:{cat:'pot',label:'Vaas',defCurve:40,pre:[95,165,84],fmax:0.96,cup:0.90,nolid:1,ctrl:function(R,H,c,f){return [[R*(0.75-0.62*c),H*0.40],[f*(0.75-0.62*c),H*0.64]];}},
+  lichtbol:{cat:'licht',label:'Bolrond',defCurve:45,pre:[100,72,48],nolid:1,top:26,ctrl:function(R,H,c,f){return [[R,H*(0.02+0.20*c)],[R,H*(0.74+0.24*c)]];}},
+  lichttaille:{cat:'licht',label:'Getailleerd',defCurve:45,pre:[85,95,74],fmax:0.96,nolid:1,ctrl:function(R,H,c,f){return [[R*(1-0.75*c),H*0.42],[f*(1-0.75*c),H*0.64]];}},
+  lichtcil:{cat:'licht',label:'Recht',defCurve:50,pre:[75,60,66],fmax:0.96,nolid:1,ctrl:function(R,H,c,f){return [[R*(0.85+0.30*c),H*0.35],[R*(0.85+0.30*c),H*0.80]];}}
 };
 
 function eff(s){ // maten die elkaar fysiek in de weg zitten begrenzen
   var R=s.diam/2;
-  return {R:R,H:s.h,wall:Math.min(s.wall,R*0.35,s.h*0.32),bot:Math.min(s.bot,s.h*0.45),f:Math.min(s.foot/2,R*(SHAPES[s.shape].fmax||0.8))};
+  return {R:R,H:s.h,wall:Math.min(s.wall,R*0.35,s.h*0.32),bot:Math.min(s.bot,s.h*0.45),f:Math.min(Math.max(s.foot/2,SHAPES[s.shape].cat==='licht'&&!SHAPES[s.shape].top?25.5:0),R*(SHAPES[s.shape].fmax||0.8))};
+}
+
+// waxinelichthouder: massief stuk met een messing bakje (Ø 42 mm) voor een standaard waxinelichtje
+var CUP={r:21,d:18};
+function teaProfile(s){
+  var N=90,SH=SHAPES[s.shape],e=eff(s),R=e.R,H=e.H,f=e.f,fh=Math.max(1.5,Math.min(H*0.05,4)),lip=3,Hb=H-fh-lip,rt=Math.min(SH.top||R,R),c=s.curve/100,o,i;
+  function curve(c,m){
+    var q=SH.ctrl(R,Hb,c,f),o=[];
+    for(var i=0;i<=N;i++){var t=i/N,u=1-t,a=u*u*u,b=3*u*u*t,d=3*u*t*t,g=t*t*t;
+      o.push([a*rt+b*q[0][0]*m+d*q[1][0]*m+g*f,H-lip-(b*q[0][1]+d*q[1][1]+g*Hb)]);}
+    return o;
+  }
+  function mx(o){return Math.max.apply(null,o.map(function(v){return v[0];}));}
+  // rond het bakje moet genoeg hout overblijven
+  function thin(o){return o.some(function(v){return v[1]>H-CUP.d-4&&v[1]<H-lip-1&&v[0]<CUP.r+4;});}
+  var m=1;
+  if(SH.top){var lo=0.6,hi=2.4;for(i=0;i<24;i++){m=(lo+hi)/2;if(mx(curve(c,m))>R)hi=m;else lo=m;}}
+  o=curve(c,m);
+  while(!SH.top&&thin(o)&&c>0){c=Math.max(0,c-0.04);o=curve(c,1);}
+  var big=mx(o);if(big>R)o.forEach(function(v){v[0]*=R/big;});
+  var a0=o[0][0],rim=[];
+  for(i=1;i<=6;i++){var an=Math.PI/2*i/6;rim.push([a0-lip*(1-Math.cos(an)),H-lip+lip*Math.sin(an)]);}
+  for(i=1;i<=5;i++)rim.push([a0-lip+(CUP.r+0.4-a0+lip)*i/5,H]);
+  var fl=H-CUP.d-0.6,inn=[[CUP.r+0.2,H-0.4],[CUP.r+0.2,H-6],[CUP.r+0.2,H-12],[CUP.r+0.2,fl+0.4],[CUP.r-0.4,fl]];
+  for(i=1;i<=6;i++)inn.push([(CUP.r-0.4)*(1-i/6),fl]);
+  var fo=Math.max(f*0.985,0),ring=Math.max(3,Math.min(f*0.22,9)),b=H-CUP.d,w=b+15;
+  return {outer:o,inner:inn,rim:rim,f:f,fo:fo,fi:fo-ring,fh:fh,floorY:fl,R:R,H:H,Ht:H,lid:null,wall:e.wall,bot:fl,tea:[
+    {m:3,pts:[[CUP.r+2.2,H],[CUP.r+2.2,H+0.7],[CUP.r+1.4,H+1.1],[CUP.r+0.2,H+1],[CUP.r-0.4,H+0.4],[CUP.r-0.6,H-1],[CUP.r-0.6,H-6],[CUP.r-0.6,b+1]]},
+    {m:3,pts:[[CUP.r-0.6,b+0.2],[0.01,b+0.2]]},
+    {m:5,pts:[[18.9,b+0.3],[18.9,w]]},{m:5,pts:[[18.9,w],[19.2,w+0.5],[18.7,w+0.7],[18.4,w]]},{m:5,pts:[[18.4,w],[18.4,w-2.6]]},
+    {m:4,pts:[[18.4,w-2.6],[17.6,w-2.9],[9,w-3],[2,w-2.9],[0.01,w-2.6]]},
+    {m:6,pts:[[0.75,w-3],[0.7,w+4],[0.3,w+4.8],[0.01,w+5]]}
+  ]};
 }
 
 function profile(s,N){
+  if(SHAPES[s.shape].cat==='licht')return teaProfile(s);
   N=N||72;var SH=SHAPES[s.shape];
   var e=eff(s),R=e.R,H=e.H,w=e.wall,f=e.f;
   var fh=Math.max(1.5,Math.min(H*0.06,e.bot*0.45,6));
@@ -522,12 +560,13 @@ var FS=['#version 300 es',
 '  O.rgb+=(h3(vec3(gl_FragCoord.xy,3.))-.5)/255.;return;}',
 ' vec3 n=normalize(vN);if(dot(n,V)<0.)n=normalize(n-V*dot(n,V)*1.02);',
 ' vec3 wp=vec3(vP.x*uYaw.x-vP.z*uYaw.y,vP.y,vP.x*uYaw.y+vP.z*uYaw.x);vec3 wn=vec3(n.x*uYaw.x-n.z*uYaw.y,n.y,n.x*uYaw.y+n.z*uYaw.x);',
-' float ro;bool lid=vI>1.5,inn=vI>.5&&!lid;if(lid)wp=vec3(wp.z,wp.y-37.,wp.x)+vec3(23.,0.,31.);vec3 al=wood(wp,lid?wn.zyx:wn,lid?uLW:uW,ro);float sh=shade(vP+n*.6,inn,lid);',
+' float ro;bool lid=vI>1.5&&vI<2.5,inn=vI>.5&&!lid;if(lid)wp=vec3(wp.z,wp.y-37.,wp.x)+vec3(23.,0.,31.);vec3 al=wood(wp,lid?wn.zyx:wn,lid?uLW:uW,ro);float sh=shade(vP+n*.6,inn,lid);bool met=(vI>2.5&&vI<3.5)||(vI>4.5&&vI<5.5);if(vI>5.5){al=vec3(.05,.045,.04);ro=.8;}else if(vI>4.5){al=vec3(.78,.78,.80);ro=.30;}else if(vI>3.5){al=vec3(.80,.76,.66);ro=.42;}else if(vI>2.5){al=vec3(.83,.57,.22);ro=.24;}',
 ' float nl=max(dot(n,uL),0.);vec3 H=normalize(uL+V);float nh=max(dot(n,H),0.),nv=max(dot(n,V),.02),vh=max(dot(V,H),0.);',
 ' float a=ro*ro,a2=a*a,D=a2/(3.1416*pow(nh*nh*(a2-1.)+1.,2.)),k=(ro+1.)*(ro+1.)/8.;float G=1./((nl*(1.-k)+k)*(nv*(1.-k)+k)*4.);',
 ' float F=.04+.96*pow(1.-vh,5.);float Fe=.04+(1.-ro)*.55*pow(1.-nv,5.);',
 ' vec3 ao=pow(vec3(clamp(vA,.02,1.)),vec3(.78,.98,1.18));',
 ' vec3 amb=mix(vec3(.20,.135,.09),vec3(.56,.52,.49),n.y*.5+.5);',
+' if(met){vec3 F3=al+(1.-al)*pow(1.-nv,5.);vec3 m=env(reflect(-V,n),ro)*F3*mix(.45,1.,vA)+al*amb*ao*.35+al*LC*(D*G*nl*sh*.9+nl*sh*.16);O=vec4(tone(m),1.);return;}',
 ' vec3 c=al*(amb*ao*1.15+LC*nl*sh*.80);c+=vec3(D*G*F*nl*sh)*LC*.9;c+=env(reflect(-V,n),ro)*Fe*mix(vA,1.,.15);',
 ' O=vec4(tone(c),1.);}'].join('\n');
 
@@ -597,6 +636,7 @@ var GLV=(function(){
       {pts:[[0.01,fc],[p.fi,fc]]},
       {pts:[[p.fi,fc],[p.fi,0]]},{pts:[[p.fi,0],[p.fo,0]]},{pts:[[p.fo,0],[p.f,p.fh]]},
       {pts:smooth,io:io}];
+    if(p.tea)p.tea.forEach(function(t){segs.push({pts:t.pts,mat:t.m});});
     if(p.lid)[p.lid.body,p.lid.knob,p.lid.cap].forEach(function(b){segs.push({pts:b,lid:1});});
     var V=[],I=[],base=0;
     segs.forEach(function(sg){
@@ -604,8 +644,8 @@ var GLV=(function(){
       for(var i=0;i<n;i++){
         var A=q[Math.max(0,i-1)],B=q[Math.min(n-1,i+1)],dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1,nr=dy/l,ny=-dx/l;
         if(sg.io&&i===n-1){nr=0;ny=1;}
-        var flag=sg.lid?2:sg.io&&i>=sg.io?1:0;
-        var a=sg.io||sg.lid||q[i][1]>0&&q[i][0]>=p.fo?ao(q[i][0],q[i][1],nr,ny,p,T,flag&&p.lid&&p.lid.inset):0.1;
+        var flag=sg.mat||(sg.lid?2:sg.io&&i>=sg.io?1:0);
+        var a=sg.io||sg.lid||sg.mat||q[i][1]>0&&q[i][0]>=p.fo?ao(q[i][0],q[i][1],nr,ny,p,T,flag&&p.lid&&p.lid.inset):0.1;
         for(var j=0;j<=NS;j++){
           var th=j/NS*Math.PI*2,C=Math.cos(th),Sn=Math.sin(th);
           V.push(q[i][0]*C,q[i][1],q[i][0]*Sn,a,nr*C,ny,nr*Sn,flag);
@@ -689,6 +729,10 @@ function drawSection(ctx,W,H){
   var q=[[0,p.floorY]].concat(p.inner.slice().reverse(),p.rim.slice().reverse(),p.outer,[[p.fo,0],[p.fi,0],[p.fi,p.fh*0.6],[0,p.fh*0.6]]);
   q.forEach(function(v){sh.lineTo(X(-v[0]),Y(v[1]));});
   sh.closePath();fillWood(sh,S.wood==='eiken',0);
+  if(p.tea)p.tea.forEach(function(t){
+    ctx.strokeStyle={3:'#e0b04c',4:'#f1ead8',5:'#c9ccd1',6:'#efe6d8'}[t.m];ctx.lineWidth=t.m===3?2.4:t.m===4?2:1.4;
+    [1,-1].forEach(function(g){ctx.beginPath();t.pts.forEach(function(v,i){ctx[i?'lineTo':'moveTo'](X(v[0]*g),Y(v[1]));});ctx.stroke();});
+  });
   if(p.lid){
     var l=p.lid,hf=l.body.concat(l.knob,l.cap),und=l.b+Math.max(1,(l.body[30][1]-l.b)*0.45),pts=[[l.spig,l.b],[l.spig,l.b-4],[l.spig-3,l.b-4],[l.spig-4,l.b],[l.spig*0.5,und],[0,und]];
     var ls=new Path2D();
@@ -744,20 +788,25 @@ Object.keys(KEYS).forEach(function(k){
 var sg=document.getElementById('sg');
 function pick(key){
   var h=SHAPES[key];S.shape=key;S.curve=h.defCurve;S.diam=h.pre[0];S.h=h.pre[1];S.foot=h.pre[2];
-  S.wall=h.cat==='pot'?7:9;S.bot=h.cat==='pot'?10:14;
+  S.wall=h.cat==='pot'?7:9;S.bot=h.cat==='pot'?10:14;setLimits();
   refresh();
 }
+var LIM={schaal:{diam:[80,400],h:[30,220]},pot:{diam:[40,100],h:[30,220]},licht:{diam:[65,140],h:[35,160]}};
+function setLimits(){['diam','h'].forEach(function(k){var e=document.getElementById('s-'+k),l=LIM[S.cat][k];e.min=l[0];e.max=l[1];});}
 function refresh(){
   document.querySelectorAll('#sg .sb').forEach(function(x){x.classList.toggle('active',x.dataset.shape===S.shape);x.hidden=SHAPES[x.dataset.shape].cat!==S.cat;});
   document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',String(S[x.dataset.k])===x.dataset.v);});
   document.getElementById('grp-lid').hidden=!!SHAPES[S.shape].nolid;
-  var sd=document.getElementById('s-diam');sd.min=S.cat==='pot'?40:80;sd.max=S.cat==='pot'?100:400;
+  setLimits();
+  ['wall','bot'].forEach(function(k){document.getElementById('s-'+k).parentNode.hidden=S.cat==='licht';});
+  document.getElementById('dl-wall').hidden=S.cat==='licht';
+  document.getElementById('tea-note').hidden=S.cat!=='licht';
   syncSliders();draw();calcP();
 }
 document.querySelectorAll('.seg button').forEach(function(x){
   x.addEventListener('click',function(){
     var k=x.dataset.k,v=x.dataset.v;
-    if(k==='cat'){if(S.cat===v)return;S.cat=v;pick(v==='pot'?'cilinder':'klassiek');return;}
+    if(k==='cat'){if(S.cat===v)return;S.cat=v;pick({schaal:'klassiek',pot:'cilinder',licht:'lichtbol'}[v]);return;}
     S[k]=v;refresh();
   });
 });
@@ -786,7 +835,7 @@ function showView(v){
 
 function calcP(){
   // richtprijs per cm diameter, deksel vaste toeslag
-  var PRIJS={schaal:2,pot:3,deksel:15};
+  var PRIJS={schaal:2,pot:3,licht:2,deksel:15};
   var p=S.diam/10*PRIJS[S.cat]+(lidOn()?PRIJS.deksel:0),en=window._lang==='en';
   document.getElementById('price').textContent='€ '+Math.round(p);
   document.getElementById('price-note').textContent=lidOn()?(en?'Incl. lid, final after consultation':'Incl. deksel, na overleg definitief'):(en?'Final price after consultation':'Na overleg definitief');
@@ -807,7 +856,7 @@ function exportPNG(){
   var nm=document.querySelector('#sg .sb.active span').textContent;
   txt(nm,x,y+12,'500 44px'+serif,'#efe6d8');y+=52;
   [[en?'Diameter':'Diameter',S.diam+' mm'],[en?'Height':'Hoogte',S.h+' mm'],[en?'Wall thickness':'Wanddikte',Math.round(e.wall)+' mm'],
-   [en?'Base thickness':'Bodemdikte',Math.round(e.bot)+' mm'],[en?'Foot width':'Voetbreedte',Math.round(e.f*2)+' mm'],['Curve',S.curve+'%'],[en?'Lid':'Deksel',lidOn()?(en?'Yes':'Ja'):(en?'No':'Nee')]].forEach(function(s){
+   [en?'Base thickness':'Bodemdikte',Math.round(e.bot)+' mm'],[en?'Foot width':'Voetbreedte',Math.round(e.f*2)+' mm'],['Curve',S.curve+'%'],[en?'Lid':'Deksel',lidOn()?(en?'Yes':'Ja'):(en?'No':'Nee')]].filter(function(v,i){return S.cat!=='licht'||(i!==2&&i!==3&&i!==6);}).forEach(function(s){
     c.fillStyle='rgba(239,230,216,.18)';c.fillRect(x,y,r-x,1);
     txt(s[0],x,y+30,'300 20px'+sans,dimc);txt(s[1],r,y+30,'500 20px'+sans,'#efe6d8','right');y+=44;
   });
@@ -818,7 +867,7 @@ function exportPNG(){
   txt((lidOn()?(en?'Including lid. ':'Inclusief deksel. '):'')+(en?'Final price after consultation. Impression: every piece of wood is unique.':'Prijs na overleg definitief. Impressie: elk stuk hout is uniek.'),x,872,(lidOn()?'300 13px':'300 15px')+sans,dimc);
   txt('aaronartdesign.nl  ·  aaronartdesigns@gmail.com',60,H-46,'300 18px'+sans,dimc);
   txt(new Date().toLocaleDateString(en?'en-GB':'nl-NL',{day:'numeric',month:'long',year:'numeric'}),r,H-46,'300 18px'+sans,dimc,'right');
-  var a=document.createElement('a');a.download=S.cat==='pot'?'pot-configuratie.png':'schaal-configuratie.png';a.href=ec.toDataURL('image/png');a.click();
+  var a=document.createElement('a');a.download={schaal:'schaal',pot:'pot',licht:'waxinelichthouder'}[S.cat]+'-configuratie.png';a.href=ec.toDataURL('image/png');a.click();
 }
 
 function setLang(l){
@@ -837,20 +886,20 @@ function setLang(l){
   var fl=document.getElementById('footer-line');
   if(fl)fl.textContent=l==='nl'?'Handgedraaid in Nederland · aaronartdesigns@gmail.com':'Hand-turned in the Netherlands · aaronartdesigns@gmail.com';
   var confT={
-    nl:{title:'Schaalconfigurator',desc:'Stel de vorm van jouw schaal of potje in en vraag een indicatieve prijs aan. De definitieve prijs wordt vastgesteld na overleg — elk stuk is uniek en hangt af van het beschikbare hout.',
+    nl:{title:'Schaalconfigurator',desc:'Stel de vorm van jouw schaal, potje of waxinelichthouder in en vraag een indicatieve prijs aan. De definitieve prijs wordt vastgesteld na overleg — elk stuk is uniek en hangt af van het beschikbare hout.',
         shape:'Basisvorm',dims:'Afmetingen',curve_lbl:'Vormcurve',
         price_lbl:'Indicatieve prijs',price_note:'Na overleg definitief',
         offer:'Vraag offerte aan ↗',download:'↓ Download als afbeelding',
         diam:'Diameter',h:'Hoogte',wall:'Wanddikte',bot:'Bodemdikte',foot:'Voetbreedte',curve:'Curve',
         note:'De configurator geeft een impressie van de vorm en een richtprijs. De weergave is een impressie in essen; de houtsoort bepalen we in overleg. Wanddiktes, voetafmetingen en de uiteindelijke vorm worden in overleg bepaald op basis van het beschikbare hout. Elk stuk is uniek — de nerf en kleur van het hout bepalen mede de uiteindelijke schoonheid van het stuk.',
-        shapes:{klassiek:'Klassiek',ondiep:'Ondiep',diep:'Diep',recht:'Recht',bol:'Bol',breed:'Brede rand',voet:'Op voet',cilinder:'Cilinder',bolpot:'Bolpot',kelk:'Kelk',taille:'Vaas'}},
-    en:{title:'Bowl configurator',desc:'Design the shape of your bowl or pot and request an indicative price. The final price is set after consultation — every piece is unique and depends on available wood.',
+        shapes:{klassiek:'Klassiek',ondiep:'Ondiep',diep:'Diep',recht:'Recht',bol:'Bol',breed:'Brede rand',voet:'Op voet',cilinder:'Cilinder',bolpot:'Bolpot',kelk:'Kelk',taille:'Vaas',lichtbol:'Bolrond',lichttaille:'Getailleerd',lichtcil:'Recht'}},
+    en:{title:'Bowl configurator',desc:'Design the shape of your bowl, pot or tealight holder and request an indicative price. The final price is set after consultation — every piece is unique and depends on available wood.',
         shape:'Base shape',dims:'Dimensions',curve_lbl:'Shape curve',
         price_lbl:'Indicative price',price_note:'Final price after consultation',
         offer:'Request a quote ↗',download:'↓ Download as image',
         diam:'Diameter',h:'Height',wall:'Wall thickness',bot:'Base thickness',foot:'Foot width',curve:'Curve',
         note:'The configurator gives an impression of the shape and a guide price. The preview is an impression in ash; we choose the wood together. Wall thicknesses, foot dimensions and the final shape are determined in consultation based on available wood. Every piece is unique — the grain and colour of the wood determine the final beauty of the piece.',
-        shapes:{klassiek:'Classic',ondiep:'Shallow',diep:'Deep',recht:'Straight',bol:'Round',breed:'Wide rim',voet:'Footed',cilinder:'Cylinder',bolpot:'Round pot',kelk:'Goblet',taille:'Vase'}}
+        shapes:{klassiek:'Classic',ondiep:'Shallow',diep:'Deep',recht:'Straight',bol:'Round',breed:'Wide rim',voet:'Footed',cilinder:'Cylinder',bolpot:'Round pot',kelk:'Goblet',taille:'Vase',lichtbol:'Round',lichttaille:'Waisted',lichtcil:'Straight'}}
   };
   var ct=confT[l];
   var textMap={
@@ -865,10 +914,10 @@ function setLang(l){
   });
   var vt={nl:{'lbl-wand':'Wand','tab-sec':'Doorsnede','view-hint':'Sleep om te draaien'},
           en:{'lbl-wand':'Wall','tab-sec':'Cross-section','view-hint':'Drag to rotate'}}[l];
-  var sv=l==='nl'?{schaal:'Schalen',pot:'Potjes',geen:'Zonder',essen:'Met deksel'}:{schaal:'Bowls',pot:'Pots',geen:'Without',essen:'With lid'};
+  var sv=l==='nl'?{schaal:'Schalen',pot:'Potjes',licht:'Waxine',geen:'Zonder',essen:'Met deksel'}:{schaal:'Bowls',pot:'Pots',licht:'Tealight',geen:'Without',essen:'With lid'};
   document.querySelectorAll('.seg button').forEach(function(x){x.textContent=sv[x.dataset.v];});
-  if(l==='en'){vt['lbl-lid']='Lid';}
-  else{vt['lbl-lid']='Deksel';}
+  if(l==='en'){vt['lbl-lid']='Lid';vt['tea-note']='With a metal cup for a standard tealight.';}
+  else{vt['lbl-lid']='Deksel';vt['tea-note']='Met metalen bakje voor een standaard waxinelichtje.';}
   Object.keys(vt).forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=vt[id];});
   window._lang=l;
   draw();
@@ -881,7 +930,8 @@ function setLang(l){
 
 function doSend(){
   var e=eff(S);
-  var msg='Offerte aanvraag via configurator:\n• Vorm: '+SHAPES[S.shape].label+'\n• Deksel: '+(lidOn()?'Ja':'Nee')+'\n• Diameter: '+S.diam+' mm\n• Hoogte: '+S.h+' mm\n• Wanddikte: '+Math.round(e.wall)+' mm\n• Bodemdikte: '+Math.round(e.bot)+' mm\n• Voetbreedte: '+Math.round(e.f*2)+' mm\n\nIndicatieve prijs: '+document.getElementById('price').textContent+(lidOn()?' (incl. deksel)':'')+'';
+  var tl=S.cat==='licht';
+  var msg='Offerte aanvraag via configurator:\n• Vorm: '+(tl?'Waxinelichthouder, ':'')+SHAPES[S.shape].label+(tl?'\n• Met metalen bakje voor waxinelichtje':'\n• Deksel: '+(lidOn()?'Ja':'Nee'))+'\n• Diameter: '+S.diam+' mm\n• Hoogte: '+S.h+' mm'+(tl?'':'\n• Wanddikte: '+Math.round(e.wall)+' mm\n• Bodemdikte: '+Math.round(e.bot)+' mm')+'\n• Voetbreedte: '+Math.round(e.f*2)+' mm\n\nIndicatieve prijs: '+document.getElementById('price').textContent+(lidOn()?' (incl. deksel)':'')+'';
   window.location.href='contact.html?msg='+encodeURIComponent(msg);
 }
 
